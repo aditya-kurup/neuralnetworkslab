@@ -1,29 +1,22 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
-
 # Generate 2D data
 X = np.random.multivariate_normal([0, 0], [[3, 2], [2, 2]], 500)
-
 # Single linear neuron with Hebbian/Oja update
 w = np.random.rand(2)
 lr = 0.001
-
 for _ in range(10):
     for x in X:
         y = np.dot(w, x)
         w += lr * y * (x - y * w)   # Oja's rule
-
 # Normalize learned weight
 w = w / np.linalg.norm(w)
-
 # PCA for comparison
 pc = PCA(n_components=1).fit(X).components_[0]
 pc = pc / np.linalg.norm(pc)
-
 print("Neuron weight:", w)
 print("PCA direction:", pc)
-
 # Plot
 plt.scatter(X[:, 0], X[:, 1], alpha=0.3)
 plt.quiver(0, 0, w[0], w[1], color='r', scale=3, label='Hebbian/Oja')

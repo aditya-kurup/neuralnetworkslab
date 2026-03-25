@@ -1,19 +1,14 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from minisom import MiniSom
-
 # 1. Generate data (100 random RGB colors)
 data = np.random.rand(100, 3)
-
 # 2. Initialize SOM (10x10 grid, 3 features)
 som = MiniSom(10, 10, 3, sigma=1.0, learning_rate=0.5)
-
 # Initialize weights
 som.random_weights_init(data)
-
 # 3. Train SOM
 som.train_random(data, 1000)
-
 # 4. Plot organized color map
 plt.imshow(som.get_weights())
 plt.title("SOM Color Map")

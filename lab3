@@ -1,14 +1,9 @@
 # AND Gate using Perceptron
-
 w1, w2, b = 0.5, 0.5, -1
-
 def step(x): return 1 if x >= 0 else 0
-
 inputs = [(0,0),(0,1),(1,0),(1,1)]
 targets = [0,0,0,1]
-
 lr = 0.1
-
 # Training
 for _ in range(100):
     for (A,B), t in zip(inputs, targets):
@@ -17,7 +12,6 @@ for _ in range(100):
         w1 += lr * e * A
         w2 += lr * e * B
         b  += lr * e
-
 # Output
 for A,B in inputs:
     print((A,B), "->", step(w1*A + w2*B + b))

@@ -1,75 +1,30 @@
-import numpy as np
-import matplotlib.pyplot as plt
+import numpy as np, matplotlib.pyplot as plt
+def binary_step(x): return np.where(x>=0,1,0)
+def linear(x): return x
+def sigmoid(x): return 1/(1+np.exp(-x))
+def tanh(x): return np.tanh(x)
+def relu(x): return np.maximum(0,x)
+def leaky_relu(x): return np.where(x>0,x,0.01*x)
+def softmax(x): e=np.exp(x-np.max(x)); return e/np.sum(e)
 
-# Activation functions
-def binary_step(x):
-    return np.where(x >= 0, 1, 0)
+values=np.array([1.0,-10.0,0.0,15.0,-2.0])
+print("x values:",values)
+print("Binary Step :",binary_step(values))
+print("Linear      :",linear(values))
+print("Sigmoid     :",sigmoid(values))
+print("Tanh        :",tanh(values))
+print("ReLU        :",relu(values))
+print("Leaky ReLU  :",leaky_relu(values))
+print("Softmax     :",softmax(values))
 
-def linear(x):
-    return x
-
-def sigmoid(x):
-    return 1 / (1 + np.exp(-x))
-
-def tanh(x):
-    return np.tanh(x)
-
-def relu(x):
-    return np.maximum(0, x)
-
-def leaky_relu(x):
-    return np.where(x > 0, x, 0.01 * x)
-
-def softmax(x):
-    e = np.exp(x - np.max(x))
-    return e / np.sum(e)
-
-# Test values
-values = np.array([1.0, -10.0, 0.0, 15.0, -2.0])
-
-print("x values:", values)
-print("Binary Step :", binary_step(values))
-print("Linear      :", linear(values))
-print("Sigmoid     :", sigmoid(values))
-print("Tanh        :", tanh(values))
-print("ReLU        :", relu(values))
-print("Leaky ReLU  :", leaky_relu(values))
-print("Softmax     :", softmax(values))
-
-# Plotting
-x = np.linspace(-10, 10, 100)
-
-plt.figure(figsize=(10, 8))
-
-plt.subplot(3, 3, 1)
-plt.plot(x, binary_step(x))
-plt.title("Binary Step")
-
-plt.subplot(3, 3, 2)
-plt.plot(x, linear(x))
-plt.title("Linear")
-
-plt.subplot(3, 3, 3)
-plt.plot(x, sigmoid(x))
-plt.title("Sigmoid")
-
-plt.subplot(3, 3, 4)
-plt.plot(x, tanh(x))
-plt.title("Tanh")
-
-plt.subplot(3, 3, 5)
-plt.plot(x, relu(x))
-plt.title("ReLU")
-
-plt.subplot(3, 3, 6)
-plt.plot(x, leaky_relu(x))
-plt.title("Leaky ReLU")
-
-# Softmax is usually for a vector, not continuous curve
-s = softmax(x[:10])
-plt.subplot(3, 3, 7)
-plt.plot(range(len(s)), s)
-plt.title("Softmax")
-
-plt.tight_layout()
-plt.show()
+x=np.linspace(-10,10,100)
+plt.figure(figsize=(10,8))
+plt.subplot(3,3,1); plt.plot(x,binary_step(x)); plt.title("Binary Step")
+plt.subplot(3,3,2); plt.plot(x,linear(x)); plt.title("Linear")
+plt.subplot(3,3,3); plt.plot(x,sigmoid(x)); plt.title("Sigmoid")
+plt.subplot(3,3,4); plt.plot(x,tanh(x)); plt.title("Tanh")
+plt.subplot(3,3,5); plt.plot(x,relu(x)); plt.title("ReLU")
+plt.subplot(3,3,6); plt.plot(x,leaky_relu(x)); plt.title("Leaky ReLU")
+s=softmax(x[:10])
+plt.subplot(3,3,7); plt.plot(range(len(s)),s); plt.title("Softmax")
+plt.tight_layout(); plt.show()
