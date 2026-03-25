@@ -1,0 +1,32 @@
+import numpy as np
+
+class Neuron:
+    def __init__(self, n):
+        self.w = np.random.rand(n)
+        self.b = np.random.rand()
+
+    def activate(self, x):
+        return 1 / (1 + np.exp(-(np.dot(x, self.w) + self.b)))
+
+    def train(self, x, y, lr):
+        out = self.activate(x)
+        err = y - out
+        self.w += lr * err * x
+        self.b += lr * err
+
+
+# Data
+X = np.array([[0,0,1],[1,1,1],[1,0,1],[0,1,1]])
+y = np.array([0,1,1,0])
+
+# Model
+n = Neuron(3)
+
+# Training
+for _ in range(10000):
+    i = np.random.randint(4)
+    n.train(X[i], y[i], 0.1)
+
+# Testing
+for x in X:
+    print(x, "->", n.activate(x))

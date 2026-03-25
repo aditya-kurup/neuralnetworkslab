@@ -1,0 +1,41 @@
+import numpy as np
+
+# Activation
+sig = lambda x: 1/(1+np.exp(-x))
+dsig = lambda x: x*(1-x)
+
+# Data
+X = np.array([[0,0],[0,1],[1,0],[1,1]])
+Y = np.array([[0],[1],[1],[0]])
+
+lr = 0.5
+epochs = 10000
+
+# Weights
+w1 = np.random.randn(2,2)
+b1 = np.zeros((1,2))
+w2 = np.random.randn(2,1)
+b2 = np.zeros((1,1))
+
+# Training
+for i in range(epochs):
+    h = sig(X @ w1 + b1)
+    o = sig(h @ w2 + b2)
+
+    e = Y - o
+    loss = np.mean(e**2)
+
+    d2 = e * dsig(o)
+    d1 = d2 @ w2.T * dsig(h)
+
+    w2 += h.T @ d2 * lr
+    b2 += np.sum(d2, axis=0) * lr
+    w1 += X.T @ d1 * lr
+    b1 += np.sum(d1, axis=0) * lr
+
+    if i % 2000 == 0:
+        print("Error:", loss)
+
+# Output
+print("\nXOR Output:")
+print(np.round(o))
